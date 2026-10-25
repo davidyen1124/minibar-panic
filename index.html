@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
+    <meta name="theme-color" content="#120a24" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Minibar Panic" />
+    <title>Minibar Panic</title>
+    <meta name="description" content="Sip it. Slip it back. Don't get charged. A chaotic hotel minibar game: put every bottle back before the sensor bills your room." />
+    <meta property="og:title" content="Minibar Panic" />
+    <meta property="og:description" content="Sip it. Slip it back. Don't get charged." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://davidyen1124.github.io/minibar-panic/og.jpg" />
+    <meta property="og:url" content="https://davidyen1124.github.io/minibar-panic/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Rubik:wght@500;700;900&display=swap" rel="stylesheet" />
+    <link rel="preload" as="image" href="/img/door.webp" />
+  </head>
+  <body>
+    <div id="backdrop" aria-hidden="true"></div>
+
+    <main id="game" aria-label="Minibar Panic">
+      <img class="interior" src="/img/interior.webp" alt="" draggable="false" />
+      <div class="fridge-light" aria-hidden="true"></div>
+      <div id="world"></div>
+      <div id="dark" aria-hidden="true"></div>
+      <div id="fxl" aria-hidden="true"></div>
+      <div id="laser" aria-hidden="true"><i></i></div>
+      <img id="paw" src="/img/paw.webp" alt="" draggable="false" />
+      <img id="housekeeper" src="/img/housekeeper.webp" alt="" draggable="false" />
+
+      <header id="hud">
+        <div class="hud-side hud-left">
+          <div class="pill tab" id="tabPill">
+            <span class="lbl">Room tab</span>
+            <b id="tabVal">$0</b>
+            <i class="bar"><i id="tabBar"></i></i>
+            <span class="sub" id="tabLimit">card limit $150</span>
+          </div>
+          <div class="craving" id="craving">
+            <span class="lbl">Craving</span>
+            <img id="craveImg" alt="" draggable="false" />
+            <b>×2</b>
+          </div>
+        </div>
+        <div class="hud-mid">
+          <img id="sensor" src="/img/sensor.webp" alt="The minibar sensor" draggable="false" />
+          <div class="clock"><b id="clock">10:00 PM</b><span>checkout 11 AM</span></div>
+        </div>
+        <div class="hud-side hud-right">
+          <div class="pill score" id="scorePill">
+            <span class="lbl">Freeloaded</span>
+            <b id="scoreVal">$0</b>
+            <span class="sub" id="combo">combo ×1.0</span>
+          </div>
+          <div class="btns">
+            <button id="muteBtn" class="icon-btn" aria-label="Sound on/off"></button>
+            <button id="pauseBtn" class="icon-btn" aria-label="Pause"><svg viewBox="0 0 24 24" width="50%" height="50%" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1.5"/><rect x="14" y="4" width="5" height="16" rx="1.5"/></svg></button>
+          </div>
+        </div>
+      </header>
+
+      <div id="banner" aria-live="polite"><span></span></div>
+      <div id="hint"><span></span></div>
+
+      <section id="title" class="overlay show">
+        <div class="door">
+          <div class="door-content">
+            <p class="tag">Room 714 · In-room refreshments</p>
+            <h1 class="logo"><span class="l1 fit">Minibar</span><span class="l2 fit">Panic!</span></h1>
+            <img class="hero" src="/img/hero.webp" alt="A guest in a bathrobe hugging stolen minibar snacks" draggable="false" />
+            <div class="warn-card">
+              <b>⚠ This minibar is sensory activated</b>
+              <span>Anything lifted for more than a few seconds is charged to your room. Even if you put it back.</span>
+            </div>
+            <ol class="howto">
+              <li><i>👆</i><span><b>Drag</b> an item out. <b>Hold</b> it to sip.</span></li>
+              <li><i>⏱️</i><span><b>Slip it back</b> before its ring runs out.</span></li>
+              <li><i>🛎️</i><span>Reach <b>11 AM checkout</b> under the card limit.</span></li>
+            </ol>
+            <button id="startBtn" class="btn big">Open the minibar</button>
+            <p class="best" id="titleBest"></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="pause" class="overlay">
+        <div class="panel">
+          <h2>Paused</h2>
+          <p>The sensor is still watching. 👁️</p>
+          <button id="resumeBtn" class="btn big">Keep sipping</button>
+          <button id="quitBtn" class="btn alt">Back to the door</button>
+        </div>
+      </section>
+
+      <section id="end" class="overlay">
+        <div class="end-wrap">
+          <div class="receipt">
+            <div class="r-head">
+              <b>Hotel Minibar</b>
+              <span>Room 714 · Folio</span>
+              <span id="rTime">Checkout 11:00 AM</span>
+            </div>
+            <ul id="rLines"></ul>
+            <div class="r-row r-total"><span>Total charged</span><b id="rTotal">$0</b></div>
+            <div class="r-row r-free"><span>Freeloaded</span><b id="rFree">$0</b></div>
+            <div class="r-rank" id="rRank"></div>
+            <div class="r-best" id="rBest"></div>
+            <div class="stamp" id="stamp">Card declined</div>
+          </div>
+          <div class="end-btns">
+            <button id="againBtn" class="btn big">Check in again</button>
+            <button id="shareBtn" class="btn alt">Share</button>
+          </div>
+        </div>
+      </section>
+
+      <div id="loading" class="overlay show">
+        <img src="/img/sensor.webp" alt="" draggable="false" />
+        <p>Chilling the drinks… <b id="loadPct">0%</b></p>
+      </div>
+    </main>
+
+    <div id="rotate" aria-hidden="true">
+      <div class="phone">📱</div>
+      <p>Turn your phone upright.<br />The minibar is tall.</p>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

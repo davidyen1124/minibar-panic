@@ -1,0 +1,8 @@
+node_modules
+dist
+.vercel
+qa/
+assets-src/art/ref
+assets-src/art/logs
+.DS_Store
+.env*

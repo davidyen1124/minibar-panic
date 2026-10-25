@@ -1,0 +1,21 @@
+{
+  "name": "minibar-panic",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Minibar Panic: sip it, slip it back, don't get charged. A chaotic hotel minibar game where every item sits on a sensor.",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview --host",
+    "gen": "node scripts/gen.mjs",
+    "art": "node scripts/art.mjs",
+    "qa": "node scripts/qa.mjs",
+    "zoom": "node scripts/zoom.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.63.0",
+    "sharp": "^0.35.5",
+    "vite": "^8.3.4"
+  }
+}

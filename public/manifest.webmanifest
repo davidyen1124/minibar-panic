@@ -1,0 +1,14 @@
+{
+  "name": "Minibar Panic",
+  "short_name": "Minibar",
+  "description": "Sip it. Slip it back. Don't get charged.",
+  "start_url": ".",
+  "display": "fullscreen",
+  "orientation": "portrait",
+  "background_color": "#0b0616",
+  "theme_color": "#120a24",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
